@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="burgundy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>D.P. Jewellers — Digital Card & Concierge</title>
+  <meta name="description" content="Connect with D.P. Jewellers. Save contact, exchange details, leave a Google review, or reach our concierge on WhatsApp." />
+
+  <!-- OpenGraph Meta Tags -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="D.P. Jewellers — Digital Card & Concierge" />
+  <meta property="og:description" content="Every piece holds a story—share yours. Tap for Google Review, WhatsApp, Instagram, Maps & vCard." />
+  <meta property="og:url" content="https://example.github.io/dp-jewellers-concierge/" />
+  <meta property="og:image" content="https://example.github.io/dp-jewellers-concierge/assets/og-preview.jpg" />
+
+  <!-- Editorial Serif & Crisp Mobile Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #C9A96E;
+      --gold-bright: #E2C68D;
+      --font-serif: "Cormorant Garamond", Didot, "Bodoni MT", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="burgundy"] {
+      --bg-canvas: #1D060B;
+      --card-bg: #FBF8F3;
+      --banner-bg: #3A0D16;
+      --banner-ink: #F6F1E7;
+      --ink: #24090F;
+      --ink-muted: #6C5A55;
+      --hairline: rgba(58, 13, 22, 0.16);
+      --gold-line: rgba(201, 169, 110, 0.55);
+      --pill-bg: #3A0D16;
+      --pill-ink: #F6F1E7;
+      --tile-bg: #F3ECE0;
+      --tile-border: rgba(201, 169, 110, 0.42);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+    }
+
+    html[data-theme="ivory"] {
+      --bg-canvas: #E8E1D3;
+      --card-bg: #FFFFFF;
+      --banner-bg: #2B0A11;
+      --banner-ink: #F6F1E7;
+      --ink: #1C1917;
+      --ink-muted: #665E58;
+      --hairline: rgba(28, 25, 23, 0.14);
+      --gold-line: rgba(201, 169, 110, 0.5);
+      --pill-bg: #1C1917;
+      --pill-ink: #FFFFFF;
+      --tile-bg: #FAF7F2;
+      --tile-border: rgba(58, 13, 22, 0.16);
+      --shadow: 0 18px 44px rgba(28, 25, 23, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 24px 16px 44px;
+      }
+    }
+
+    /* Mobile-first digital card shell */
+    .card-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 520px) {
+      .card-shell {
+        min-height: auto;
+        border-radius: 28px;
+        border: 1px solid var(--gold-line);
+      }
+    }
+
+    /* Top editorial header banner (inspired by reference card) */
+    .banner {
+      background: var(--banner-bg);
+      color: var(--banner-ink);
+      padding: 18px 18px 66px;
+      position: relative;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      color: var(--banner-ink);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Overlapping circular monogram emblem */
+    .avatar-wrap {
+      width: 104px;
+      height: 104px;
+      margin: -52px auto 0;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--card-bg);
+      border: 1px solid var(--gold);
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--banner-bg);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      overflow: hidden;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .avatar-inner.has-photo img {
+      display: block;
+    }
+
+    .avatar-inner.has-photo span {
+      display: none;
+    }
+
+    /* Identity block */
+    .identity {
+      text-align: center;
+      padding: 14px 20px 16px;
+    }
+
+    .business-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+    }
+
+    .role-line {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .quote-line {
+      margin: 6px auto 0;
+      max-width: 30ch;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Primary pill actions (Save contact / Exchange contact) */
+    .pill-actions {
+      padding: 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.99);
+    }
+
+    .pill-primary {
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      border: 1px solid var(--pill-bg);
+    }
+
+    .pill-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+
+    /* Prominent Google Review strip */
+    .review-card {
+      margin: 14px 22px 0;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--banner-bg);
+      color: var(--banner-ink);
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .review-stars {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+    }
+
+    .review-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .review-sub {
+      font-size: 11px;
+      color: rgba(246, 241, 231, 0.78);
+    }
+
+    .review-badge {
+      background: var(--gold);
+      color: #24090F;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 3x2 Icon App Grid (matching reference mobile ergonomics) */
+    .app-grid {
+      margin: 18px 22px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 10px;
+    }
+
+    .app-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      display: grid;
+      place-items: center;
+      color: var(--banner-bg);
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .app-tile:active .app-icon {
+      transform: scale(0.95);
+    }
+
+    .app-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom quick strip (NFC Enabled | QR Modal) */
+    .bottom-strip {
+      margin: 18px 22px 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .strip-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .strip-btn:hover {
+      background: var(--tile-bg);
+    }
+
+    .status-msg {
+      min-height: 18px;
+      margin: 8px 22px 0;
+      text-align: center;
+      font-size: 12px;
+      color: #8A5A1B;
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding: 14px 22px calc(18px + env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .footer strong {
+      color: var(--banner-bg);
+      font-weight: 600;
+    }
+
+    /* Modal sheets for Exchange Contact & QR */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 4, 7, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 22px 20px 24px;
+      border: 1px solid var(--gold);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: var(--tile-bg);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .field input {
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: #FFFFFF;
+      color: #1C1917;
+      padding: 0 13px;
+      font-size: 14px;
+      font-family: var(--font-sans);
+    }
+
+    .qr-box {
+      background: #FFFFFF;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .qr-placeholder {
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 10px;
+      border: 2px solid var(--banner-bg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--banner-bg);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(58, 13, 22, 0.04),
+        rgba(58, 13, 22, 0.04) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+  </style>
+</head>
+<body>
+  <main class="card-shell" aria-label="D.P. Jewellers Digital Card">
+    <header class="banner">
+      <div class="banner-top">
+        <span class="brand-tag" id="banner-tag">Digital Concierge</span>
+        <button type="button" class="theme-btn" id="theme-btn">Ivory</button>
+      </div>
+    </header>
+
+    <div class="avatar-wrap">
+      <div class="avatar-inner" id="avatar-box">
+        <img id="avatar-img" alt="D.P. Jewellers Emblem" />
+        <span id="avatar-monogram">DP</span>
+      </div>
+    </div>
+
+    <section class="identity">
+      <h1 class="business-name" id="biz-name">D.P. Jewellers</h1>
+      <p class="role-line" id="biz-role">Fine Jewellery &amp; Diamonds · Est. 1940</p>
+      <p class="quote-line" id="biz-quote">“Every piece holds a story—share yours.”</p>
+    </section>
+
+    <section class="pill-actions" aria-label="Primary Contact Actions">
+      <button type="button" class="pill-btn pill-primary" id="save-contact-btn" data-track="save_contact">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        Save my contact
+      </button>
+      <!-- <button type="button" class="pill-btn pill-secondary" id="exchange-contact-btn" data-track="exchange_contact_open">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+        Exchange contact
+      </button> -->
+    </section>
+
+    <a id="google-review-btn" class="review-card" href="#" target="_blank" rel="noopener noreferrer" data-track="https://search.google.com/local/writereview?placeid=ChIJvf5QNgT9YjkRTExLWH92qkE">
+      <div class="review-left">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-title">Review Us on Google</span>
+        <span class="review-sub">Tap to share your showroom experience</span>
+      </div>
+      <span class="review-badge">Rate Now</span>
+    </a>
+
+    <nav class="app-grid" aria-label="Quick Channels">
+      <a id="tile-instagram" class="app-tile" href="#" target="_blank" rel="noopener noreferrer" data-track="https://www.instagram.com/dpjewellers.in?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==">
+        <span class="app-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </span>
+        <span>Instagram</span>
+      </a>
+
+      <a id="tile-whatsapp" class="app-tile" href="https://wa.me/918305269627" target="_blank" rel="noopener noreferrer" data-track="https://wa.me/8305269627
+">
+        <span class="app-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </span>
+        <span>WhatsApp</span>
+      </a>
+
+      <a id="tile-website" class="app-tile" href="#" target="_blank" rel="noopener noreferrer" data-track="https://www.dpjewellers.com/en">
+        <span class="app-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </span>
+        <span>Website</span>
+      </a>
+
+      <a id="tile-phone" class="app-tile" href="#" data-track="1800-202-0339">
+        <span class="app-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span>Phone</span>
+      </a>
+
+      <a id="tile-maps" class="app-tile" href="#" target="_blank" rel="noopener noreferrer" data-track="maps">
+        <span class="app-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <span>Directions</span>
+      </a>
+
+      <!-- <button type="button" class="app-tile" id="copy-link-tile" style="background:none;border:none;cursor:pointer;padding:0;" data-track="copy_link">
+        <span class="app-icon">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </span>
+        <span>Copy Link</span>
+      </button> -->
+    </nav>
+
+   
+    <div class="status-msg" id="status-msg" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      Powered by <strong>Quickget</strong> · © 2026 D.P. Jewellers
+    </footer>
+  </main>
+
+  <!-- Exchange Contact Modal -->
+  <div class="modal-backdrop" id="exchange-modal" role="dialog" aria-modal="true" aria-labelledby="exchange-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="exchange-title">Exchange Contact</h2>
+        <button type="button" class="close-btn" data-close="exchange-modal">Close</button>
+      </div>
+      <form id="exchange-form">
+        <div class="field">
+          <label for="guest-name">Your Name</label>
+          <input id="guest-name" type="text" required placeholder="Full name" />
+        </div>
+        <div class="field">
+          <label for="guest-phone">Phone / WhatsApp</label>
+          <input id="guest-phone" type="tel" required placeholder="+91 ..." />
+        </div>
+        <div class="field">
+          <label for="guest-note">Interest (Optional)</label>
+          <input id="guest-note" type="text" placeholder="Bridal, Gold, Diamond, Care..." />
+        </div>
+        <button type="submit" class="pill-btn pill-primary">Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="qr-title">Scan Card</h2>
+        <button type="button" class="close-btn" data-close="qr-modal">Close</button>
+      </div>
+      <div class="qr-box">
+        <div class="qr-placeholder" id="qr-monogram">DP</div>
+        <div style="font-size:12px;color:#57534E;word-break:break-all;" id="qr-url-label"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SITE_CONFIG = {
+      defaultTheme: "burgundy", // "burgundy" | "ivory"
+      bannerTag: "Digital Concierge",
+      monogram: "DP",
+      photoUrl: "Dp_logo.jpg", // Optional: "assets/logo.png"
+      businessName: "D.P. Jewellers",
+      roleLine: "Fine Jewellery & Diamonds · Est. 1940",
+      quote: "Every piece holds a story—share yours.",
+      googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJvf5QNgT9YjkRTExLWH92qkE",
+      instagramUrl: "https://www.instagram.com/dpjewellers.in?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==",
+      whatsappPhone: "+918305269627",
+      whatsappMessage: "Hello D.P. Jewellers, I scanned your digital card.",
+      websiteUrl: "https://www.dpjewellers.com/en",
+      phoneHref: "tel:18002020339",
+      mapsUrl: "https://www.bing.com/maps/search?name=D.P+Jewellers&mepi=149%7E%7EEmbedded%7ELargeMapLink&FORM=MPSRPL&style=r&ss=id.ypid%3AA26931B846A4A804&q=D.P+Jewellers&ppois=22.72098731994629_75.87364196777344_D.P+Jewellers&cp=22.720980%7E75.873938&lvl=20.5",
+      vcard: {
+        fullName: "D.P. Jewellers Concierge",
+        org: "D.P. Jewellers",
+        phone: "+91 8305269627",
+        email: "dpcares@dpjewellers.comhr@dpjewellers.com",
+        address: "MG Road, Indore, Madhya Pradesh, India"
+      },
+      shareUrl: window.location.href
+    };
+
+    function trackEvent(name, detail = {}) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: name, ...detail });
+      if (typeof window.quickgetTrack === "function") window.quickgetTrack(name, detail);
+    }
+
+    const statusEl = document.getElementById("status-msg");
+    function notify(msg) {
+      statusEl.textContent = msg;
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => { statusEl.textContent = ""; }, 2600);
+    }
+
+    function applyTheme(theme) {
+      const t = theme === "ivory" ? "ivory" : "burgundy";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("theme-btn").textContent = t === "burgundy" ? "Ivory" : "Burgundy";
+      try { localStorage.setItem("quickget_card_theme", t); } catch (_) {}
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    (function init() {
+      const saved = (() => { try { return localStorage.getItem("quickget_card_theme"); } catch (_) { return null; } })();
+      applyTheme(saved || SITE_CONFIG.defaultTheme);
+
+      document.getElementById("banner-tag").textContent = SITE_CONFIG.bannerTag;
+      document.getElementById("avatar-monogram").textContent = SITE_CONFIG.monogram;
+      document.getElementById("qr-monogram").textContent = SITE_CONFIG.monogram;
+      document.getElementById("biz-name").textContent = SITE_CONFIG.businessName;
+      document.getElementById("biz-role").textContent = SITE_CONFIG.roleLine;
+      document.getElementById("biz-quote").textContent = `“${SITE_CONFIG.quote}”`;
+      document.getElementById("qr-url-label").textContent = SITE_CONFIG.shareUrl;
+
+      if (SITE_CONFIG.photoUrl) {
+        const img = document.getElementById("avatar-img");
+        img.src = SITE_CONFIG.photoUrl;
+        document.getElementById("avatar-box").classList.add("has-photo");
+      }
+
+      document.getElementById("google-review-btn").href = SITE_CONFIG.googleReviewUrl;
+      document.getElementById("tile-instagram").href = SITE_CONFIG.instagramUrl;
+      document.getElementById("tile-whatsapp").href = `https://wa.me/${SITE_CONFIG.whatsappPhone}?text=${encodeURIComponent(SITE_CONFIG.whatsappMessage)}`;
+      document.getElementById("tile-website").href = SITE_CONFIG.websiteUrl;
+      document.getElementById("tile-phone").href = SITE_CONFIG.phoneHref;
+      document.getElementById("tile-maps").href = SITE_CONFIG.mapsUrl;
+
+      document.getElementById("theme-btn").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "burgundy" ? "ivory" : "burgundy";
+        applyTheme(next);
+      });
+
+      document.querySelectorAll("[data-track]").forEach((el) => {
+        el.addEventListener("click", () => trackEvent(el.dataset.track));
+      });
+
+      document.getElementById("save-contact-btn").addEventListener("click", () => {
+        const v = SITE_CONFIG.vcard;
+        const vcf = [
+          "BEGIN:VCARD", "VERSION:3.0",
+          `FN:${v.fullName}`, `ORG:${v.org}`,
+          `TEL;TYPE=WORK,VOICE:${v.phone}`,
+          `EMAIL:${v.email}`, `URL:${v.website}`,
+          `ADR;TYPE=WORK:;;${v.address}`, "END:VCARD"
+        ].join("\r\n");
+        const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "dp-jewellers.vcf";
+        a.click();
+        URL.revokeObjectURL(url);
+        notify("vCard downloaded.");
+      });
+
+      document.getElementById("exchange-contact-btn").addEventListener("click", () => openModal("exchange-modal"));
+      document.getElementById("qr-modal-btn").addEventListener("click", () => openModal("qr-modal"));
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      document.getElementById("exchange-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("guest-name").value.trim();
+        const phone = document.getElementById("guest-phone").value.trim();
+        const note = document.getElementById("guest-note").value.trim();
+        const msg = `Hello D.P. Jewellers, my name is ${name} (${phone}).${note ? " Interest: " + note : ""}`;
+        trackEvent("exchange_contact_submit");
+        window.open(`https://wa.me/${SITE_CONFIG.whatsappPhone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        closeModal("exchange-modal");
+        e.target.reset();
+        notify("Opening WhatsApp to share details.");
+      });
+
+      document.getElementById("copy-link-tile").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(SITE_CONFIG.shareUrl);
+          notify("Card link copied.");
+        } catch (_) {
+          notify("Copy from browser address bar.");
+        }
+      });
+
+      document.getElementById("nfc-info-btn").addEventListener("click", () => {
+        notify("Hold top/back of phone near the stand to tap.");
+      });
+    })();
+  </script>
+</body>
+</html>
