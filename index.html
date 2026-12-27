@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>D.P. Jewellers — Premium Digital Concierge | Est. 1940</title>
+  <meta name="description" content="D.P. Jewellers — Fine Jewellery & Diamonds since 1940. Every piece holds a story — share yours. Review us on Google, save our contact, or connect with our concierge." />
+
+  <!-- OpenGraph Meta Tags -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="D.P. Jewellers — Premium Digital Concierge" />
+  <meta property="og:description" content="Every piece holds a story — share yours. Tap for Google Review, WhatsApp, Instagram, Maps & vCard." />
+  <meta property="og:url" content="https://example.github.io/dp-jewellers-concierge/" />
+  <meta property="og:image" content="assets/showroom.webp" />
+
+  <!-- Preload Hero & Logo for fast QR/NFC mobile load -->
+  <link rel="preload" as="image" href="assets/showroom.webp" />
+  <link rel="preload" as="image" href="assets/dp-logo.png" />
+
+  <!-- Heritage Serif & Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --burgundy: #3E0914;
+      --maroon: #5C1120;
+      --ivory: #F7F3EA;
+      --ivory-soft: #EFE8D8;
+      --ivory-card: #FBF8F2;
+      --antique-gold: #C9A25B;
+      --champagne-gold: #E2C98F;
+      --dark-text: #32151B;
+      --muted-text: #6B4A50;
+      --gold-border: rgba(201, 162, 91, 0.45);
+      --gold-border-strong: rgba(201, 162, 91, 0.78);
+      --burgundy-border: rgba(62, 9, 20, 0.14);
+      --font-serif: "Cormorant Garamond", Didot, "Bodoni MT", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #2A050D;
+      color: var(--dark-text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 28px 16px 48px;
+        background-image: radial-gradient(circle at 50% 0%, #4E0D1B 0%, #24040B 72%);
+      }
+    }
+
+    /* Main Mobile-First Concierge Shell */
+    .concierge-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background-color: var(--ivory);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 520px) {
+      .concierge-shell {
+        min-height: auto;
+        border-radius: 26px;
+        border: 1px solid var(--gold-border-strong);
+      }
+    }
+
+    /* Subtle entrance animation */
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .reveal-d1 { animation-delay: 0.06s; }
+    .reveal-d2 { animation-delay: 0.14s; }
+    .reveal-d3 { animation-delay: 0.22s; }
+    .reveal-d4 { animation-delay: 0.30s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { animation: none; }
+    }
+
+    /* 1. HERO SECTION */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 256px;
+      padding: 28px 22px 74px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: var(--burgundy);
+      border-bottom: 2px solid var(--antique-gold);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(62, 9, 20, 0.72) 0%,
+        rgba(62, 9, 20, 0.80) 58%,
+        rgba(46, 6, 14, 0.90) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Subtle gold inner frame in hero */
+    .hero-frame {
+      position: absolute;
+      inset: 12px 12px 14px;
+      border: 1px solid rgba(226, 201, 143, 0.28);
+      border-radius: 14px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .est-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 201, 143, 0.5);
+      background: rgba(62, 9, 20, 0.55);
+      color: var(--champagne-gold);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .est-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--antique-gold);
+    }
+
+    .hero-brand {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 9vw, 42px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: var(--ivory);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-subtitle {
+      margin: 7px 0 0;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne-gold);
+    }
+
+    /* Overlapping Circular DP Logo */
+    .logo-medallion {
+      width: 108px;
+      height: 108px;
+      margin: -54px auto 0;
+      border-radius: 50%;
+      padding: 5px;
+      background-color: var(--ivory);
+      border: 2px solid var(--antique-gold);
+      box-shadow: 0 10px 28px rgba(62, 9, 20, 0.28);
+      position: relative;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: #530E1A;
+      border: 1px solid rgba(226, 201, 143, 0.45);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 13px;
+    }
+
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Main Content Body */
+    .main-body {
+      padding: 14px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    /* Reusable Indian Jewellery Ornamental Divider */
+    .ornament-divider {
+      width: 100%;
+      max-width: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px auto;
+      color: var(--antique-gold);
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
+    }
+
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      background-color: var(--antique-gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* Tagline under logo */
+    .brand-tagline {
+      margin: 4px 0 2px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.35;
+      color: var(--muted-text);
+      text-align: center;
+    }
+
+    /* 2. NAMASTE WELCOME ILLUSTRATION */
+    .illustration-wrap {
+      width: 180px;
+      max-width: 100%;
+      margin: 8px auto 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .illustration-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 3. WELCOME MESSAGE */
+    .welcome-section {
+      text-align: center;
+      padding: 4px 6px 16px;
+      max-width: 36ch;
+    }
+
+    .welcome-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--burgundy);
+    }
+
+    .welcome-copy {
+      margin: 9px 0 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--dark-text);
+    }
+
+    .welcome-thanks {
+      margin: 8px 0 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    /* 4. GOOGLE REVIEW CARD (Prominent Burgundy & Gold) */
+    .review-card {
+      width: 100%;
+      background: linear-gradient(160deg, var(--maroon) 0%, var(--burgundy) 100%);
+      color: var(--ivory);
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 18px;
+      padding: 20px 18px 18px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 14px 30px rgba(62, 9, 20, 0.22);
+      margin-top: 2px;
+    }
+
+    /* Corner filigree accents */
+    .review-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(226, 201, 143, 0.28);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+
+    .review-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne-gold);
+      margin-bottom: 6px;
+    }
+
+    .review-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ivory);
+    }
+
+    .review-desc {
+      margin: 7px auto 15px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(247, 243, 234, 0.88);
+      max-width: 32ch;
+    }
+
+    .review-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background-color: var(--champagne-gold);
+      color: var(--burgundy);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--antique-gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: background-color 0.18s ease, transform 0.14s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .review-cta:hover {
+      background-color: #ECD7A5;
+    }
+
+    .review-cta:active {
+      transform: scale(0.985);
+    }
+
+    .review-support {
+      margin: 10px 0 0;
+      font-size: 11.5px;
+      color: var(--champagne-gold);
+      letter-spacing: 0.02em;
+    }
+
+    /* 5. DIGITAL CONCIERGE ACTIONS */
+    .actions-section {
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    .section-label {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--maroon);
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .concierge-action-card {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--ivory-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 14px 8px 12px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--dark-text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .concierge-action-card:hover {
+      border-color: var(--antique-gold);
+      background-color: #FFFFFF;
+    }
+
+    .concierge-action-card:active {
+      transform: scale(0.97);
+    }
+
+    .action-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: rgba(201, 162, 91, 0.16);
+      border: 1px solid rgba(201, 162, 91, 0.38);
+      display: grid;
+      place-items: center;
+      color: var(--burgundy);
+    }
+
+    .action-icon-badge svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .status-msg {
+      min-height: 20px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--maroon);
+    }
+
+    /* 6. CLOSING SECTION */
+    .closing-card {
+      width: 100%;
+      margin-top: 10px;
+      padding: 18px 14px 6px;
+      text-align: center;
+      border-top: 1px solid var(--gold-border);
+    }
+
+    .closing-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--burgundy);
+    }
+
+    .closing-copy {
+      margin: 8px auto 0;
+      max-width: 34ch;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted-text);
+    }
+
+    /* FOOTER */
+    .footer {
+      width: 100%;
+      background-color: var(--burgundy);
+      color: var(--champagne-gold);
+      border-top: 1.5px solid var(--antique-gold);
+      padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-brand {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+    }
+
+    .footer-credit {
+      margin: 5px 0 0;
+      font-size: 11px;
+      color: var(--champagne-gold);
+      opacity: 0.9;
+    }
+
+    .footer-credit strong {
+      color: var(--ivory);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="concierge-shell" aria-label="D.P. Jewellers Digital Concierge">
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <img
+        id="hero-showroom-img"
+        class="hero-bg"
+        src="assets/showroom.webp"
+        alt="D.P. Jewellers Showroom"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-frame" aria-hidden="true"></div>
+
+      <div class="hero-content reveal">
+        <span class="est-pill">
+          <span class="est-dot" aria-hidden="true"></span>
+          <span id="hero-est">EST. 1940</span>
+          <span class="est-dot" aria-hidden="true"></span>
+        </span>
+        <h1 class="hero-brand" id="biz-name">D.P. Jewellers</h1>
+        <p class="hero-subtitle" id="biz-role">Fine Jewellery &amp; Diamonds</p>
+      </div>
+    </header>
+
+    <!-- OVERLAPPING CIRCULAR DP LOGO -->
+    <div class="logo-medallion reveal reveal-d1">
+      <div class="logo-inner">
+        <img id="avatar-img" src="assets/dp-logo.png" alt="D.P. Jewellers Logo" />
+      </div>
+    </div>
+
+    <div class="main-body">
+      <p class="brand-tagline reveal reveal-d1" id="biz-quote">Every piece holds a story — share yours.</p>
+
+      <!-- ORNAMENTAL DIVIDER -->
+      <div class="ornament-divider reveal reveal-d1" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
+
+      <!-- NAMASTE WELCOME ILLUSTRATION -->
+      <div class="illustration-wrap reveal reveal-d2">
+        <img
+          src="namaste.png"
+          alt="Namaste — Welcome to D.P. Jewellers"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <!-- WELCOME MESSAGE -->
+      <section class="welcome-section reveal reveal-d2" aria-labelledby="welcome-heading">
+        <h2 class="welcome-heading" id="welcome-heading">Namaste! Welcome to Our Family</h2>
+        <p class="welcome-copy">
+          Every piece of jewellery carries a story. We are honoured to be a part of yours.
+        </p>
+        <p class="welcome-thanks">Thank you for choosing D.P. Jewellers.</p>
+      </section>
+
+      <!-- GOOGLE REVIEW SECTION -->
+      <section class="review-card reveal reveal-d3" aria-labelledby="review-heading">
+        <div class="review-kicker">Your Experience Matters</div>
+        <h2 class="review-heading" id="review-heading">We Value Your Trust</h2>
+        <p class="review-desc">
+          Your experience means everything to us. We’d love to hear about your visit.
+        </p>
+        <a
+          id="google-review-btn"
+          class="review-cta"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="google_review"
+        >
+          <span aria-hidden="true">★</span>
+          <span>Review Us on Google</span>
+        </a>
+        <p class="review-support">Share your genuine showroom experience.</p>
+      </section>
+
+      <!-- DIGITAL CONCIERGE ACTIONS -->
+      <section class="actions-section reveal reveal-d4" aria-label="Digital Concierge Actions">
+        <h3 class="section-label">Digital Concierge</h3>
+
+        <div class="actions-grid">
+          <button type="button" class="concierge-action-card" id="save-contact-btn" data-track="save_contact">
+            <span class="action-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+            </span>
+            <span>Save Contact</span>
+          </button>
+
+          <a id="tile-instagram" class="concierge-action-card" href="#" target="_blank" rel="noopener noreferrer" data-track="instagram">
+            <span class="action-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span>Instagram</span>
+          </a>
+
+          <a id="tile-whatsapp" class="concierge-action-card" href="#" target="_blank" rel="noopener noreferrer" data-track="whatsapp">
+            <span class="action-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </span>
+            <span>WhatsApp</span>
+          </a>
+
+          <a id="tile-website" class="concierge-action-card" href="#" target="_blank" rel="noopener noreferrer" data-track="website">
+            <span class="action-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </span>
+            <span>Website</span>
+          </a>
+
+          <a id="tile-phone" class="concierge-action-card" href="#" data-track="call_us">
+            <span class="action-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <span>Call Us</span>
+          </a>
+
+          <a id="tile-maps" class="concierge-action-card" href="#" target="_blank" rel="noopener noreferrer" data-track="directions">
+            <span class="action-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <span>Directions</span>
+          </a>
+        </div>
+
+        <div class="status-msg" id="status-msg" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- CLOSING SECTION -->
+      <section class="closing-card reveal reveal-d4" aria-labelledby="closing-title">
+        <h2 class="closing-title" id="closing-title">Thank You for Being a Part of Our Family.</h2>
+        <p class="closing-copy">
+          Your trust is our most precious possession. We look forward to celebrating many more beautiful moments with you.
+        </p>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p class="footer-brand">D.P. Jewellers | Fine Jewellery &amp; Diamonds | Est. 1940</p>
+      <p class="footer-credit">Powered by <strong>Quickget</strong>.</p>
+    </footer>
+  </main>
+
+  <script>
+    const SITE_CONFIG = {
+      established: "EST. 1940",
+      showroomImageUrl: "assets/showroom.webp",
+      photoUrl: "assets/dp-logo.png",
+      businessName: "D.P. Jewellers",
+      roleLine: "Fine Jewellery & Diamonds",
+      quote: "Every piece holds a story — share yours.",
+      googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJvf5QNgT9YjkRTExLWH92qkE",
+      instagramUrl: "https://www.instagram.com/dpjewellers.in?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==",
+      whatsappPhone: "+918305269627",
+      whatsappMessage: "Hello D.P. Jewellers, I scanned your digital card.",
+      websiteUrl: "https://www.dpjewellers.com/en",
+      phoneHref: "tel:18002020339",
+      mapsUrl: "https://www.bing.com/maps/search?name=D.P+Jewellers&mepi=149%7E%7EEmbedded%7ELargeMapLink&FORM=MPSRPL&style=r&ss=id.ypid%3AA26931B846A4A804&q=D.P+Jewellers&ppois=22.72098731994629_75.87364196777344_D.P+Jewellers&cp=22.720980%7E75.873938&lvl=20.5",
+      vcard: {
+        fullName: "D.P. Jewellers Concierge",
+        org: "D.P. Jewellers",
+        phone: "+91 8305269627",
+        email: "dpcares@dpjewellers.comhr@dpjewellers.com",
+        website: "https://www.dpjewellers.com/en"
+      }
+    };
+
+    function trackEvent(name, detail = {}) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: name, ...detail });
+      if (typeof window.quickgetTrack === "function") {
+        window.quickgetTrack(name, detail);
+      }
+    }
+
+    const statusEl = document.getElementById("status-msg");
+    function notify(msg) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => { statusEl.textContent = ""; }, 2800);
+    }
+
+    (function init() {
+      const heroEst = document.getElementById("hero-est");
+      if (heroEst) heroEst.textContent = SITE_CONFIG.established;
+
+      const heroImg = document.getElementById("hero-showroom-img");
+      if (heroImg && SITE_CONFIG.showroomImageUrl) {
+        heroImg.src = SITE_CONFIG.showroomImageUrl;
+      }
+
+      const avatarImg = document.getElementById("avatar-img");
+      if (avatarImg && SITE_CONFIG.photoUrl) {
+        avatarImg.src = SITE_CONFIG.photoUrl;
+      }
+
+      const bizName = document.getElementById("biz-name");
+      if (bizName) bizName.textContent = SITE_CONFIG.businessName;
+
+      const bizRole = document.getElementById("biz-role");
+      if (bizRole) bizRole.textContent = SITE_CONFIG.roleLine;
+
+      const bizQuote = document.getElementById("biz-quote");
+      if (bizQuote) bizQuote.textContent = SITE_CONFIG.quote;
+
+      const reviewBtn = document.getElementById("google-review-btn");
+      if (reviewBtn) reviewBtn.href = SITE_CONFIG.googleReviewUrl;
+
+      const instaTile = document.getElementById("tile-instagram");
+      if (instaTile) instaTile.href = SITE_CONFIG.instagramUrl;
+
+      const waTile = document.getElementById("tile-whatsapp");
+      if (waTile) {
+        const cleanPhone = SITE_CONFIG.whatsappPhone.replace(/[^0-9]/g, "");
+        waTile.href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(SITE_CONFIG.whatsappMessage)}`;
+      }
+
+      const webTile = document.getElementById("tile-website");
+      if (webTile) webTile.href = SITE_CONFIG.websiteUrl;
+
+      const phoneTile = document.getElementById("tile-phone");
+      if (phoneTile) phoneTile.href = SITE_CONFIG.phoneHref;
+
+      const mapsTile = document.getElementById("tile-maps");
+      if (mapsTile) mapsTile.href = SITE_CONFIG.mapsUrl;
+
+      document.querySelectorAll("[data-track]").forEach((el) => {
+        el.addEventListener("click", () => trackEvent(el.dataset.track));
+      });
+
+      const saveBtn = document.getElementById("save-contact-btn");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", () => {
+          const v = SITE_CONFIG.vcard;
+          const lines = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            `FN:${v.fullName}`,
+            `ORG:${v.org}`,
+            `TEL;TYPE=WORK,VOICE:${v.phone}`,
+            `EMAIL:${v.email}`,
+            `URL:${v.website || SITE_CONFIG.websiteUrl}`
+          ];
+          if (v.address) {
+            lines.push(`ADR;TYPE=WORK:;;${v.address}`);
+          }
+          lines.push("END:VCARD");
+
+          const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "dp-jewellers.vcf";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          notify("Contact card (vCard) downloaded.");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
